@@ -120,18 +120,31 @@ no-op, then an undocumented syntax is required.
    without reading SDK source or spending quota.
 5. Unify provider naming between `config init` and `setup`, or cross-link
    the error messages.
+6. Inject the `output_type` JSON schema into the prompt (or document
+   that the app must): today a model that is never shown the shape
+   answers in prose and validation fails with no hint why.
+7. Make structured-output coercion robust to nested schemas, or
+   document the flat-shape guidance the SDK's own example follows —
+   nested objects produced missing fields and a leaked `tool_calls`
+   envelope in our live runs.
+8. Add a pacing/retry knob for slow free relays (or document the
+   proxy pattern): turn timeouts, not model quality, killed two runs.
 
 ## Honest scope note
 
 The SDK was installed and run live in this workspace (2 Dec 2026):
 runtime boot, tool dispatch (fetch/chunk/note/list), the approval path,
-session resume across two runs, and the structured-output error path all
-executed through OpenMinion itself — evidence in `examples/sdk-run/`.
-The echo provider cannot produce a valid structured `Brief`, so the
-model-backed draft/verifier evidence is the workflow run in
-`examples/model-run/` (same tool implementations, real model
-gemini-3.5-flash-lite). No free provider key was available to inject into
-the SDK config in this workspace (keys are bound to other tooling), so a
-single-run model-backed SDK execution is wired and documented but not
-recorded here. Portal/Gemma4 were not available; no claim is made about
-Portal latency or reliability.
+session resume across two runs, and the structured-output error path
+all executed through OpenMinion itself — evidence in
+`examples/sdk-run/`. The full model-backed run in a single SDK process
+is recorded in `examples/sdk-model-run/`: a free OpenAI-compatible
+relay model (`deepseek-v4.1-flash-free`, reached through a local pacing
+proxy because the provider config has no pacing knob) gathered
+evidence with real tool calls, produced a valid structured brief,
+passed a verifier agent (which caught one genuinely incomplete claim),
+and published through the approval-gated write tool — exit 0. Five
+earlier attempts failed for reasons documented in
+`BUILDING_BLOCKS.md` (findings 6–9); the fixes are in the code, not
+hidden. The echo provider still cannot produce a valid structured
+brief. Portal/Gemma4 were not available; no claim is made about Portal
+latency or reliability.

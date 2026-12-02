@@ -69,6 +69,11 @@ python -m sourcetrace.cli --provider ollama --url <seed-url>
 # Cortensor Portal (hosted path, optional for qualification)
 export CORTENSOR_API_KEY=...
 python -m sourcetrace.cli --provider cortensor-portal --url <seed-url>
+
+# Any OpenAI-compatible endpoint (e.g. a free relay)
+export OPENAI_API_KEY=...
+python -m sourcetrace.cli --provider openai --model <model-id> \
+  --base-url https://<relay-host>/v1 --url <seed-url> --timeout 1200
 ```
 
 `--approval ask` prompts before write tools (`save_note`, `write_brief`)
@@ -85,10 +90,15 @@ sources and notes.
    and `read_source_chunk` to build the evidence store. (Echo provider:
    explicit tool-command turns — the mock brain does not execute
    `forced_tools` from natural prompts; see `BUILDING_BLOCKS.md`.)
-3. Draft `Agent` (`output_type=Brief`) returns the structured brief from
-   the gathered evidence. A structured-output failure raises
-   `AgentOutputValidationError`, which is caught, traced, and reported
-   with exit code 3 — gathered evidence survives.
+3. Draft `Agent` (`output_type=DraftBrief`, a flat structured shape:
+   question/answer/claims-as-strings/unknowns) returns the brief from
+   the gathered evidence, with the evidence excerpts inline and no
+   tools. The app converts it deterministically into a `Brief`. A
+   structured-output failure raises `AgentOutputValidationError`,
+   which is caught, traced, fed back to the model for up to two
+   corrective retries, and otherwise reported with exit code 3 —
+   gathered evidence survives. (A nested `output_type=Brief` schema
+   repeatedly failed with a real model; see `BUILDING_BLOCKS.md`.)
 4. Verifier `Agent` on the same `session_id` + `thread_id` re-checks each
    claim against the stored source text.
 5. Deterministic `require_valid` re-checks citations in Python.
@@ -115,10 +125,17 @@ Tools: `fetch_source`, `read_source_chunk`, `search_memory`, and
 
 ## Demo
 
-`demo-final.mp4` walks through the live SDK run (runtime boot, tool
-dispatch, approval path, session resume, trace viewer) and the
-model-backed brief. Recorded evidence:
+`demo-final.mp4` walks through the single-process SDK model-backed run
+(gather with real tool calls → structured draft → verifier → published
+brief) and the trace viewer. Recorded evidence:
 
+- `examples/sdk-model-run/` — **the full run in one process**: real
+  model (`deepseek-v4.1-flash-free` via a free OpenAI-compatible relay)
+  driving OpenMinion 0.1.24 end to end — fetch, chunk paging,
+  approval-gated note, valid structured brief (6 cited claims),
+  verifier (`OK 1`–`OK 5`, one genuine `FIX 6`), published
+  `brief.md`, exit 0. Includes the honest history of the five failed
+  attempts before it.
 - `examples/sdk-run/` — OpenMinion 0.1.24 executed live (echo provider,
   two runs): traces, run reports, console logs, evidence store. The
   draft turn fails structured-output validation under echo and is

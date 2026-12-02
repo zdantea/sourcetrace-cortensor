@@ -94,8 +94,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--data", default=".sourcetrace-data")
     parser.add_argument("--home", default=".openminion-home")
     parser.add_argument("--provider", default="echo",
-                        choices=["echo", "openrouter", "zai", "ollama", "cortensor-portal"])
+                        choices=["echo", "openrouter", "zai", "ollama", "cortensor-portal", "openai"])
     parser.add_argument("--model", default=None)
+    parser.add_argument("--base-url", default=None,
+                        help="OpenAI-compatible base URL for --provider openai (e.g. a free relay)")
     parser.add_argument("--session-id", default="sourcetrace-demo")
     parser.add_argument("--approval", default="ask", choices=["ask", "yes", "no"])
     parser.add_argument("--timeout", type=float, default=300.0)
@@ -114,7 +116,7 @@ def main(argv: list[str] | None = None) -> int:
     report = run_agent_research(
         question=args.question, seed_urls=args.url, store=store, trace=trace,
         out_dir=out_dir, home=Path(args.home), provider=args.provider,
-        model=args.model, session_id=args.session_id, approval=args.approval,
+        model=args.model, base_url=args.base_url, session_id=args.session_id, approval=args.approval,
         timeout_seconds=args.timeout,
     )
     trace.render_html(out_dir / "trace.html")

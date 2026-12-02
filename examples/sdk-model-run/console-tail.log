@@ -1,0 +1,8 @@
+{
+  "provider": "openai",
+  "model": "deepseek-v4.1-flash-free",
+  "thread_id": "sourcetrace-sdk-model:d28dae76407846ee87815740c42ba1f2",
+  "publish": "openminion: The brief is written and validated against the stored sources \u2014 six cited claims covering the build objective, requirements, and prize structure.\n\n**What builders are asked to do:** create a small, working agent using the OpenMinion 0.1 Python SDK as a meaningful part of the runtime, complete one useful repeatable workflow, and show it running with a real model-backed demo \u2014 then report what worked, what broke, and what should improve. Submissions go in via a pull request to the Hackathon #5 repository, with a public source repo, a README containing setup and run instructions, a short explanation of the SDK workflow, one working example, and a 1\u20135 minute demo video.\n\n**Prize split:** a proposed pool of $1,150 USD value paid in $COR equivalent across five places \u2014 $500 / $300 / $200 / $100 / $50. Each award is split 50% liquid upfront and 50% locked in a Cortensor staking pool for one month.\n\nA few things the source material leaves open, flagged in the brief: the kickoff and deadline dates, the submission repo URL, and the specific staking pool and conversion details \u2014 all noted as to be published before kickoff.\n\n<confident_complete/>\n<session_work_summary>Wrote brief.md with six source-cited claims answering the Cortensor Hackathon #5 build objective and prize split, plus open items.</session_work_summary>",
+  "error": null
+}
+exit=0
