@@ -1,0 +1,111 @@
+2026-12-02 13:24:01,414 INFO openminion.modules.tool.bootstrap: File: registered via REGISTRAR (openminion.tools.file)
+2026-12-02 13:24:01,428 INFO openminion.modules.tool.bootstrap: Code: registered via REGISTRAR (openminion.tools.code)
+2026-12-02 13:24:01,435 INFO openminion.modules.tool.bootstrap: Exec: registered via REGISTRAR (openminion.tools.exec)
+2026-12-02 13:24:01,534 INFO openminion.modules.tool.bootstrap: Browser: registered via REGISTRAR (openminion.tools.browser)
+2026-12-02 13:24:01,536 INFO openminion.modules.tool.bootstrap: Browser Playwright: registered via REGISTRAR (openminion.tools.browser.providers.playwright)
+2026-12-02 13:24:01,537 INFO openminion.modules.tool.bootstrap: PinchTab: registered via REGISTRAR (openminion.tools.browser.providers.pinchtab)
+2026-12-02 13:24:01,550 INFO openminion.modules.tool.bootstrap: Search: registered via REGISTRAR (openminion.tools.search)
+2026-12-02 13:24:01,557 INFO openminion.modules.tool.bootstrap: Tavily: registered via REGISTRAR (openminion.tools.search.providers.tavily)
+2026-12-02 13:24:01,562 INFO openminion.modules.tool.bootstrap: Weather: registered via REGISTRAR (openminion.tools.weather)
+2026-12-02 13:24:01,597 INFO openminion.modules.tool.bootstrap: Weather OpenMeteo: registered via REGISTRAR (openminion.tools.weather.providers.openmeteo)
+2026-12-02 13:24:01,600 INFO openminion.modules.tool.bootstrap: Weather WeatherAPI: registered via REGISTRAR (openminion.tools.weather.providers.weatherapi)
+2026-12-02 13:24:01,602 INFO openminion.modules.tool.bootstrap: Utility: registered via REGISTRAR (openminion.tools.utility)
+2026-12-02 13:24:01,609 INFO openminion.modules.tool.bootstrap: Time: registered via REGISTRAR (openminion.tools.time)
+2026-12-02 13:24:01,617 INFO openminion.modules.tool.bootstrap: Location: registered via REGISTRAR (openminion.tools.location)
+2026-12-02 13:24:01,619 INFO openminion.modules.tool.bootstrap: Host: registered via REGISTRAR (openminion.tools.host)
+2026-12-02 13:24:01,620 INFO openminion.modules.tool.bootstrap: System operations: registered via REGISTRAR (openminion.tools.ops)
+2026-12-02 13:24:01,625 INFO openminion.modules.tool.bootstrap: Cloud operations: registered via REGISTRAR (openminion.tools.cloud_ops)
+2026-12-02 13:24:01,629 INFO openminion.modules.tool.bootstrap: Observability operations: registered via REGISTRAR (openminion.tools.observability)
+2026-12-02 13:24:01,629 INFO openminion.modules.tool.bootstrap: Security scanning: registered via REGISTRAR (openminion.tools.security)
+2026-12-02 13:24:01,635 INFO openminion.modules.tool.bootstrap: Kubernetes operations: registered via REGISTRAR (openminion.tools.k8s)
+2026-12-02 13:24:01,639 INFO openminion.modules.tool.bootstrap: IaC planning: registered via REGISTRAR (openminion.tools.iac)
+2026-12-02 13:24:01,642 INFO openminion.modules.tool.bootstrap: GitOps operations: registered via REGISTRAR (openminion.tools.gitops)
+2026-12-02 13:24:01,691 INFO openminion.modules.tool.bootstrap: Configuration management checks: registered via REGISTRAR (openminion.tools.config_mgmt)
+2026-12-02 13:24:01,693 INFO openminion.modules.tool.bootstrap: IP: registered via REGISTRAR (openminion.tools.ip)
+2026-12-02 13:24:01,694 INFO openminion.modules.tool.bootstrap: GitHub: registered via REGISTRAR (openminion.tools.github)
+2026-12-02 13:24:01,703 INFO openminion.modules.tool.bootstrap: Fetch: registered via REGISTRAR (openminion.tools.fetch)
+2026-12-02 13:24:01,707 INFO openminion.modules.tool.bootstrap: Fetch Scrapling: registered via REGISTRAR (openminion.tools.fetch.providers.scrapling)
+2026-12-02 13:24:01,712 INFO openminion.modules.tool.bootstrap: Fetch Firecrawl: registered via REGISTRAR (openminion.tools.fetch.providers.firecrawl)
+2026-12-02 13:24:01,718 INFO openminion.modules.tool.bootstrap: Fetch TinyFish: registered via REGISTRAR (openminion.tools.fetch.providers.tinyfish)
+2026-12-02 13:24:01,742 INFO openminion.modules.tool.bootstrap: Reactions: registered via REGISTRAR (openminion.tools.reaction)
+2026-12-02 13:24:01,760 INFO openminion.modules.tool.bootstrap: GWS: registered via REGISTRAR (openminion.tools.gws)
+2026-12-02 13:24:01,762 INFO openminion.modules.tool.bootstrap: Brave Search: registered via REGISTRAR (openminion.tools.search.providers.brave)
+2026-12-02 13:24:01,793 INFO openminion.modules.tool.bootstrap: SerpApi Search: registered via REGISTRAR (openminion.tools.search.providers.serpapi)
+2026-12-02 13:24:01,795 INFO openminion.modules.tool.bootstrap: Serper Search: registered via REGISTRAR (openminion.tools.search.providers.serper)
+2026-12-02 13:24:01,798 INFO openminion.modules.tool.bootstrap: TinyFish Search: registered via REGISTRAR (openminion.tools.search.providers.tinyfish)
+2026-12-02 13:24:01,801 INFO openminion.modules.tool.bootstrap: Firecrawl Search: registered via REGISTRAR (openminion.tools.search.providers.firecrawl)
+2026-12-02 13:24:01,805 INFO openminion.modules.tool.bootstrap: DuckDuckGo Search: registered via REGISTRAR (openminion.tools.search.providers.duckduckgo)
+2026-12-02 13:24:01,808 INFO openminion.modules.tool.bootstrap: Tool Catalog: registered via REGISTRAR (openminion.tools.tool_catalog)
+2026-12-02 13:24:01,817 INFO openminion.modules.tool.bootstrap: Skill: registered via REGISTRAR (openminion.tools.skill)
+2026-12-02 13:24:01,823 INFO openminion.modules.tool.bootstrap: Memory: registered via REGISTRAR (openminion.tools.memory)
+2026-12-02 13:24:01,827 INFO openminion.modules.tool.bootstrap: Graph: registered via REGISTRAR (openminion.tools.graph)
+2026-12-02 13:24:01,828 INFO openminion.modules.tool.bootstrap: Tool Authoring: registered via REGISTRAR (openminion.tools.tool_authoring)
+2026-12-02 13:24:01,844 INFO openminion.modules.tool.bootstrap: Task: registered via REGISTRAR (openminion.tools.task)
+2026-12-02 13:24:01,852 INFO openminion.modules.tool.bootstrap: Plan: registered via REGISTRAR (openminion.tools.todo)
+2026-12-02 13:24:01,853 INFO openminion.modules.tool.bootstrap: Git: registered via REGISTRAR (openminion.tools.git)
+2026-12-02 13:24:01,897 INFO openminion.modules.tool.bootstrap: Agent Delegation: registered via REGISTRAR (openminion.tools.agent)
+2026-12-02 13:24:02,015 INFO openminion.modules.tool.bootstrap: tool.contract_drift=clean
+2026-12-02 13:24:02,023 INFO openminion: extension event=ext.discovery payload={'plugins': 1, 'tool_plugins': 0, 'providers': 1, 'channels': 1}
+2026-12-02 13:24:02,027 INFO openminion: extension event=ext.activation payload={'plugins_loaded': 1, 'tools_loaded': 106, 'providers_loaded': 11}
+2026-12-02 13:24:02,890 INFO alembic.runtime.plugins: setup plugin alembic.autogenerate.schemas
+2026-12-02 13:24:02,890 INFO alembic.runtime.plugins: setup plugin alembic.autogenerate.tables
+2026-12-02 13:24:02,890 INFO alembic.runtime.plugins: setup plugin alembic.autogenerate.types
+2026-12-02 13:24:02,891 INFO alembic.runtime.plugins: setup plugin alembic.autogenerate.constraints
+2026-12-02 13:24:02,891 INFO alembic.runtime.plugins: setup plugin alembic.autogenerate.defaults
+2026-12-02 13:24:02,891 INFO alembic.runtime.plugins: setup plugin alembic.autogenerate.comments
+2026-12-02 13:24:02,942 INFO alembic.runtime.migration: Context impl SQLiteImpl.
+2026-12-02 13:24:02,942 INFO alembic.runtime.migration: Will assume non-transactional DDL.
+2026-12-02 13:24:02,973 INFO openminion.storage: storage_provider_selected module=retrieve provider=sqlite path_mode=integrated_runtime
+2026-12-02 13:24:02,975 INFO openminion.storage: storage_provider_selected module=retrieve provider=sqlite path_mode=integrated_runtime
+2026-12-02 13:24:03,002 INFO alembic.runtime.migration: Context impl SQLiteImpl.
+2026-12-02 13:24:03,003 INFO alembic.runtime.migration: Will assume non-transactional DDL.
+2026-12-02 13:24:03,031 INFO openminion.modules.tool.selection: selection.mode_resolved
+2026-12-02 13:24:03,035 INFO openminion.agent: BrainBridgeService initialized with home_root=/tmp/sourcetrace-sdk-home path_mode=integrated_runtime path_source=explicit_workspace
+2026-12-02 13:24:03,037 INFO openminion.lifecycle: event=component.started component={"capabilities": ["turn_dispatch", "heartbeat"], "component_id": "primary", "component_kind": "runtime_manager", "labels": {"runtime_mode": "hot"}, "owner_module": "openminion-runtime", "scope": "system"}
+2026-12-02 13:24:03,096 INFO openminion.modules.tool.selection: selection.mode_resolved
+2026-12-02 13:24:03,098 INFO openminion.agent.openminion: BrainBridgeService initialized with home_root=/tmp/sourcetrace-sdk-home path_mode=integrated_runtime path_source=explicit_workspace
+2026-12-02 13:24:03,099 INFO openminion.gateway.openminion: gateway single turn channel=console target=api-user
+2026-12-02 13:24:03,154 INFO openminion.agent.openminion: BrainBridgeService handling turn for runtime_session=sourcetrace-sdk-run brain_session=sourcetrace-sdk-run::conv:sourcetrace-sdk-run:bbee04ab8a38455aa5b6a6ac0f79ff59 forced_tools=['list_sources', 'fetch_source'] capability_category=None
+2026-12-02 13:24:03,207 INFO openminion.storage: storage_provider_selected module=session provider=sqlite
+2026-12-02 13:24:03,221 INFO openminion.agent.openminion: Retrieve adapter initialized with pre-built retrieve service
+2026-12-02 13:24:03,252 INFO openminion.storage: storage_provider_selected module=session provider=sqlite
+2026-12-02 13:24:03,435 INFO openminion.modules.context.service: ASPM-05: active_state_prompt_composition metrics: raw_chars=4249 projected_chars=3874 chars_saved=375
+2026-12-02 13:24:03,623 INFO openminion.modules.context.service: ASPM-05: active_state_prompt_composition metrics: raw_chars=4249 projected_chars=3874 chars_saved=375
+2026-12-02 13:24:03,896 INFO openminion.modules.context.service: ASPM-05: active_state_prompt_composition metrics: raw_chars=4486 projected_chars=4111 chars_saved=375
+2026-12-02 13:24:04,106 INFO openminion.gateway.openminion: gateway turn complete channel=console target=api-user session_id=sourcetrace-sdk-run run_id=a7aa0d54d78642bbbcf6fb0311c82e35 request_id=606a04cc5d3248108e698f47a2699dae
+2026-12-02 13:24:04,111 INFO openminion.gateway.openminion: gateway single turn channel=console target=api-user
+2026-12-02 13:24:04,139 INFO openminion.agent.openminion: BrainBridgeService handling turn for runtime_session=sourcetrace-sdk-run brain_session=sourcetrace-sdk-run::conv:sourcetrace-sdk-run:e5098a65dad74576b1f7b7738f0a9a84 forced_tools=['list_sources', 'fetch_source'] capability_category=None
+2026-12-02 13:24:04,230 INFO openminion.modules.context.service: ASPM-05: active_state_prompt_composition metrics: raw_chars=4249 projected_chars=3874 chars_saved=375
+2026-12-02 13:24:04,350 INFO openminion.modules.context.service: ASPM-05: active_state_prompt_composition metrics: raw_chars=4249 projected_chars=3874 chars_saved=375
+2026-12-02 13:24:05,944 INFO openminion.modules.context.service: ASPM-05: active_state_prompt_composition metrics: raw_chars=4563 projected_chars=4188 chars_saved=375
+2026-12-02 13:24:06,128 INFO openminion.gateway.openminion: gateway turn complete channel=console target=api-user session_id=sourcetrace-sdk-run run_id=a5789d5ef9024a55af5adc55fb2052cc request_id=1dd5b4ac27ef4bbe976365263c2c7264
+2026-12-02 13:24:06,136 INFO openminion.gateway.openminion: gateway single turn channel=console target=api-user
+2026-12-02 13:24:06,207 INFO openminion.agent.openminion: BrainBridgeService handling turn for runtime_session=sourcetrace-sdk-run brain_session=sourcetrace-sdk-run::conv:sourcetrace-sdk-run:87c130ed17fc48e1aa1b4d3c0c126e2d forced_tools=['list_sources', 'fetch_source'] capability_category=None
+2026-12-02 13:24:06,307 INFO openminion.modules.context.service: ASPM-05: active_state_prompt_composition metrics: raw_chars=4249 projected_chars=3874 chars_saved=375
+2026-12-02 13:24:06,531 INFO openminion.modules.context.service: ASPM-05: active_state_prompt_composition metrics: raw_chars=7734 projected_chars=4282 chars_saved=3452
+2026-12-02 13:24:06,650 INFO openminion.gateway.openminion: gateway turn complete channel=console target=api-user session_id=sourcetrace-sdk-run run_id=cf680a82c9634c35ad0772da7bb705fb request_id=97660eb4a4b04102b0e7c3bf8e23455a
+2026-12-02 13:24:06,692 INFO openminion.gateway.openminion: gateway single turn channel=console target=api-user
+2026-12-02 13:24:06,726 INFO openminion.agent.openminion: BrainBridgeService handling turn for runtime_session=sourcetrace-sdk-run brain_session=sourcetrace-sdk-run::conv:sourcetrace-sdk-run:87c130ed17fc48e1aa1b4d3c0c126e2d forced_tools=['list_sources', 'fetch_source'] capability_category=None
+2026-12-02 13:24:06,845 INFO openminion.modules.context.service: ASPM-05: active_state_prompt_composition metrics: raw_chars=5787 projected_chars=5359 chars_saved=428
+2026-12-02 13:24:07,031 INFO openminion.gateway.openminion: gateway turn complete channel=console target=api-user session_id=sourcetrace-sdk-run run_id=f1c56d300c364d29ab799234f88cb4fa request_id=c1566019547c4f228ba4f8fe85470f36
+2026-12-02 13:24:07,037 INFO openminion.gateway.openminion: gateway single turn channel=console target=api-user
+2026-12-02 13:24:07,126 INFO openminion.agent.openminion: BrainBridgeService handling turn for runtime_session=sourcetrace-sdk-run brain_session=sourcetrace-sdk-run::conv:sourcetrace-sdk-run:4276435362934bb389e4c51182ea9fbf forced_tools=['list_sources', 'fetch_source'] capability_category=None
+2026-12-02 13:24:07,217 INFO openminion.modules.context.service: ASPM-05: active_state_prompt_composition metrics: raw_chars=4249 projected_chars=3874 chars_saved=375
+2026-12-02 13:24:07,501 INFO openminion.modules.context.service: ASPM-05: active_state_prompt_composition metrics: raw_chars=6006 projected_chars=4377 chars_saved=1629
+2026-12-02 13:24:07,652 INFO openminion.gateway.openminion: gateway turn complete channel=console target=api-user session_id=sourcetrace-sdk-run run_id=12abcc506350461bb57f3f4510e904b5 request_id=be4bfff94690419d8cb9198e9e788445
+2026-12-02 13:24:07,690 INFO openminion.gateway.openminion: gateway single turn channel=console target=api-user
+2026-12-02 13:24:07,728 INFO openminion.agent.openminion: BrainBridgeService handling turn for runtime_session=sourcetrace-sdk-run brain_session=sourcetrace-sdk-run::conv:sourcetrace-sdk-run:4276435362934bb389e4c51182ea9fbf forced_tools=['list_sources', 'fetch_source'] capability_category=None
+2026-12-02 13:24:07,855 INFO openminion.modules.context.service: ASPM-05: active_state_prompt_composition metrics: raw_chars=6648 projected_chars=6220 chars_saved=428
+2026-12-02 13:24:08,018 INFO openminion.gateway.openminion: gateway turn complete channel=console target=api-user session_id=sourcetrace-sdk-run run_id=8b6301cc0a0041ca9cf70f10238de09b request_id=d3253574b95a4d3f9f83abb9e90d8464
+2026-12-02 13:24:08,022 INFO openminion.gateway.openminion: gateway single turn channel=console target=api-user
+2026-12-02 13:24:08,091 INFO openminion.agent.openminion: BrainBridgeService handling turn for runtime_session=sourcetrace-sdk-run brain_session=sourcetrace-sdk-run::conv:sourcetrace-sdk-run:030c0456e1eb4ce2ae6a4b78d9762f06 forced_tools=[] capability_category=None
+2026-12-02 13:24:08,147 INFO openminion.modules.context.service: ASPM-05: active_state_prompt_composition metrics: raw_chars=4249 projected_chars=3874 chars_saved=375
+2026-12-02 13:24:08,302 INFO openminion.modules.context.service: ASPM-05: active_state_prompt_composition metrics: raw_chars=4249 projected_chars=3874 chars_saved=375
+2026-12-02 13:24:08,512 INFO openminion.gateway.openminion: gateway turn complete channel=console target=api-user session_id=sourcetrace-sdk-run run_id=9082635ee2604bbfa5def1882f32bad9 request_id=7012ab4174b44adcbd7cd55fdbdd1b03
+{
+  "provider": "echo",
+  "model": null,
+  "thread_id": "sourcetrace-sdk-run:4276435362934bb389e4c51182ea9fbf",
+  "publish": null,
+  "error": "AgentOutputValidationError: Reply did not validate against Brief: 1 validation error for Brief\n  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='openminion: Question: Wh...ng only stored sources.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+}

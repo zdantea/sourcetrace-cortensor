@@ -66,20 +66,72 @@ the quickstart's `config init` pattern for a preset provider hits a dead
 end with no pointer to `setup`. One catalog command already exists
 (`setup --list-providers`); `config init` could name it in its error.
 
+### 5. Structured-output failure raises an exception the facade does not export
+
+Found by running the SDK live (2 Dec 2026): when a reply fails
+`output_type` validation, `Agent.run` raises `AgentOutputValidationError`
+from `openminion.api.agent`. The public facade exports `Agent`, `tool`,
+`ProviderError`, and `TurnTimeoutError` — not this one. Our first live run
+caught the documented errors only and crashed unhandled, losing the run
+report (the trace file was never rendered). The fix on our side was to
+import the exception defensively from `openminion.api.agent`, split the
+researcher into gather → draft so evidence survives a draft failure, and
+map the failure to a traced error + exit code 3.
+
+Expected: every exception `Agent.run` can raise on the happy path is
+importable from the facade and named in the compatibility doc. Actual: a
+builder following the docs crashes on the most common failure mode of
+structured output (a model replying with non-JSON).
+
+Repro: `examples/sdk-run/console-run1.log` (first run) vs the fixed run
+(exit 3, `run-report.json` + trace written). Filed with a proposed fix
+(export the exception + document it).
+
+### 6. Echo/mock brain: `forced_tools` is a silent no-op from natural prompts
+
+Also found live: a turn with `forced_tools=["list_sources",
+"fetch_source"]` and a natural-language prompt completes with zero tool
+executions under the echo provider. Tools execute only when the user
+input matches the mock brain's tool-command convention,
+`tool <name> <json-args>` (`_mock_tool_command_from_user_input` in
+`modules/brain/adapters/llm/local.py`). A bare argument
+(`tool fetch_source https://…`) is wrapped as `{"value": …}` and fails
+args validation with "Invalid tool arguments". The convention is
+discoverable only by reading SDK source; neither the quickstart nor
+`API_COMPATIBILITY.md` mentions it. Two further quirks from the same runs:
+one turn answered "State machine error: RUNTIME_ERROR: LLM did not return
+structured output" after its tool had executed, and one tool-command turn
+echoed the command text without executing — reply text is not a reliable
+signal of tool execution; the trace is.
+
+Expected: the offline provider either honors `forced_tools` or the docs
+state the tool-command convention for offline testing. Actual: silent
+no-op, then an undocumented syntax is required.
+
 ## Suggestions, in priority order
 
 1. Fail loudly on unrepresentable tool signatures (variadics) and blank
    session ids — silent loss is the worst failure mode for an SDK.
-2. Document and expose the tool-message clip at the `@tool` boundary.
-3. Ship one canonical "offline test provider" that can emit tool calls, so
-   builders can test model-selected tool use without patching EchoProvider
-   internals or spending quota.
-4. Unify provider naming between `config init` and `setup`, or cross-link
+2. Export `AgentOutputValidationError` from the public facade and document
+   every exception `Agent.run` can raise.
+3. Document and expose the tool-message clip at the `@tool` boundary.
+4. Document the offline tool-command convention (or make `forced_tools`
+   execute under the mock brain), so builders can test tool dispatch
+   without reading SDK source or spending quota.
+5. Unify provider naming between `config init` and `setup`, or cross-link
    the error messages.
 
 ## Honest scope note
 
-The recorded demo in this submission shows the self-test, a live fetch, and
-the trace viewer. The model-backed researcher/verifier run is wired and
-documented; Portal/Gemma4 were not available to this workspace, and no
-claim is made about Portal latency or reliability.
+The SDK was installed and run live in this workspace (2 Dec 2026):
+runtime boot, tool dispatch (fetch/chunk/note/list), the approval path,
+session resume across two runs, and the structured-output error path all
+executed through OpenMinion itself — evidence in `examples/sdk-run/`.
+The echo provider cannot produce a valid structured `Brief`, so the
+model-backed draft/verifier evidence is the workflow run in
+`examples/model-run/` (same tool implementations, real model
+gemini-3.5-flash-lite). No free provider key was available to inject into
+the SDK config in this workspace (keys are bound to other tooling), so a
+single-run model-backed SDK execution is wired and documented but not
+recorded here. Portal/Gemma4 were not available; no claim is made about
+Portal latency or reliability.

@@ -1,23 +1,25 @@
 # Building Blocks Tested — SourceTrace
 
 Target: OpenMinion 0.1.x (`openminion==0.1.24` pinned in
-`requirements.txt`), Python 3.12.3. Status column distinguishes what this
-workspace executed directly from what is wired and awaiting the recorded
-model-backed run; nothing below claims a live SDK run that did not happen.
+`requirements.txt`), Python 3.12. Live SDK runs executed 2 Dec 2026
+(`examples/sdk-run/`): the SDK was installed from PyPI into the project
+venv and SourceTrace ran end-to-end through `APIRuntime` with the echo
+provider — twice, to prove session resume. Status column distinguishes
+what ran live through the SDK from what is wired for real providers.
 
 | Block | How SourceTrace uses it | Status |
 | --- | --- | --- |
-| `Agent` facade | Researcher (`output_type=Brief`), verifier, and publisher agents sharing one `APIRuntime`, `with`-style cleanup via runtime ownership | Wired in `agent_app.py`; API verified against `API_COMPATIBILITY.md` + starter examples |
-| `@tool` + scopes | 4 read tools `@tool(min_scope="READ_ONLY", idempotent=True)`; 2 write tools bare `@tool(idempotent=False)` | Tool implementations executed directly in self-test + 10 unit tests |
-| Permissions / approvals | `approval_callback(tool_name, args, approval_id)` gates `save_note`/`write_brief`; `--approval ask|yes|no` | Callback wired; deny path covered at tool level (invalid brief writes nothing) |
-| Sessions | `--session-id` reused across researcher/verifier/publisher; verifier passes `thread_id` from the researcher result | Wired; evidence store persistence proven across processes by unit test |
-| Memory | Persistent evidence store (sources + notes JSON) searched via `search_memory`; survives restarts independently of the model | Executed: persistence + search unit tests pass; live fetch of the Cortensor docs page stored and searched |
-| Structured output | `output_type=Brief` (Pydantic); deterministic re-validation of citations in Python before any write | Executed: valid brief renders, invented `S99` citation rejected |
-| Tools: fetch + paging | `fetch_source` returns a ≤1100-char summary; `read_source_chunk` pages 900-char chunks | Executed live against `docs-v2.cortensor.network/ecosystem/hackathon-5/` (8067 chars stored) |
-| Diagnostics | `trace.jsonl` (call/result/decision/approval/error + SHA-256 + timing) rendered to `trace.html`; `result.metadata` (provider/model/llm_calls_count) recorded in `run-report.json` | Executed in self-test; trace files produced |
-| Errors | `ProviderError` / `TurnTimeoutError` caught, traced, mapped to exit code 3 | Wired per documented contract |
-| Providers | echo (plumbing), openrouter free, zai `glm-4.7-flash`, ollama, cortensor-portal via `config init`/`setup` | Config paths documented; Portal optional per rules |
-| Delegation | Verifier as a second agent on the shared runtime/session (not the `subagent` primitive) | Wired; documented honestly as multi-agent, not subagent handoff |
+| `Agent` facade | Gather, draft (`output_type=Brief`), verifier, and publisher agents sharing one `APIRuntime` | **Executed live (echo):** runtime boot (106 tools loaded, storage migrations), 7 gather turns + draft turn dispatched through the gateway; see `examples/sdk-run/console-run1.log` |
+| `@tool` + scopes | 4 read tools `@tool(min_scope="READ_ONLY", idempotent=True)`; 2 write tools bare `@tool(idempotent=False)` | **Executed live through SDK dispatch:** `list_sources`, `fetch_source`, `read_source_chunk`, `save_note` all ran via the runtime (trace call/result pairs); implementations also covered by 10 unit tests |
+| Permissions / approvals | `approval_callback(tool_name, args, approval_id)` gates `save_note`/`write_brief`; `--approval ask|yes|no` | **Executed live:** `save_note` stopped for approval (`approval_id` recorded in trace) and ran after approval; read tools ran without a prompt |
+| Sessions | `--session-id` reused across all agents; verifier passes `thread_id` from the draft result | **Executed live:** run 2 with the same session id + data dir resumed and reused source `S1` (same SHA-256, no duplicate) |
+| Memory | Persistent evidence store (sources + notes JSON) searched via `search_memory`; survives restarts independently of the model | Executed: live fetch stored (8067 chars, SHA-256 `1b4a1d92…`), note saved through the SDK approval path, persistence unit tests pass |
+| Structured output | `output_type=Brief` (Pydantic); deterministic re-validation of citations in Python before any write | Executed at tool level (valid brief renders, invented `S99` rejected); **live draft turn under echo fails validation** — caught, traced, reported (see Findings) |
+| Tools: fetch + paging | `fetch_source` returns a ≤1100-char summary; `read_source_chunk` pages 900-char chunks | **Executed live through SDK:** fetch of `docs-v2.cortensor.network/ecosystem/hackathon-5/` (status 200, 8067 chars), chunk `S1@0` paged 0–900/8067 |
+| Diagnostics | `trace.jsonl` (call/result/decision/approval/error + SHA-256 + timing) rendered to `trace.html`; `result.metadata` recorded in `run-report.json` | **Executed live:** full trace + HTML + run reports for both SDK runs in `examples/sdk-run/` |
+| Errors | `ProviderError` / `TurnTimeoutError` / `AgentOutputValidationError` caught, traced, mapped to exit code 3 | **Executed live:** structured-output failure under echo produced `error` trace record + `run-report.json` + exit 3 (no crash); provider/timeout paths wired per contract |
+| Providers | echo (plumbing), openrouter free, zai `glm-4.7-flash`, ollama, cortensor-portal via `config init`/`setup` | Echo executed live; real-provider paths wired + documented. No free provider key was available to inject in this workspace, so the model-backed draft/verifier evidence is the workflow run in `examples/model-run/` (same tool implementations, real model) |
+| Delegation | Verifier as a second agent on the shared runtime/session (not the `subagent` primitive) | Wired; runs after a valid draft (real-provider path); documented honestly as multi-agent, not subagent handoff |
 
 Not exercised: MCP, skills, schedules, `run_stream`, handoffs/`subagent`,
 MemoryBundle portability, Gemma4 (needs team coordination).
@@ -35,6 +37,22 @@ MemoryBundle portability, Gemma4 (needs team coordination).
    model as zero-argument with no error at decoration or call time. Filed as
    [openminion#931](https://github.com/openminion/openminion/issues/931)
    with a proposed fix; fix PR follows maintainer acknowledgement.
+3. **Structured-output failure raises a non-facade exception** — when a
+   reply fails `output_type` validation, `Agent.run` raises
+   `AgentOutputValidationError`, which is not exported by the public
+   facade (`Agent`, `tool`, `ProviderError`, `TurnTimeoutError`). A builder
+   catching only the documented errors crashes unhandled (we did, on the
+   first live run). Filed as
+   [openminion#933](https://github.com/openminion/openminion/issues/933)
+   with repro from our run; fix PR follows maintainer acknowledgement.
+4. **Echo/mock brain: `forced_tools` silently does nothing from natural
+   prompts** — a turn with `forced_tools=["list_sources","fetch_source"]`
+   completes without executing any tool; tools execute only via the
+   undocumented tool-command convention `tool <name> <json-args>`
+   (a bare value becomes `{"value": …}` → "Invalid tool arguments").
+   Filed as
+   [openminion#934](https://github.com/openminion/openminion/issues/934)
+   with repro.
 
 Full write-ups live in `sdk-feedback/`.
 
@@ -44,10 +62,27 @@ Full write-ups live in `sdk-feedback/`.
    the next model call, so `fetch_source` returns a short summary and the
    full text is paged with offsets. A naive "return the page" tool silently
    loses the tail of every long source.
-2. **Echo cannot select tools.** The echo provider exercises plumbing only,
-   so the offline path is an explicit self-test of the tool implementations,
-   labeled as such everywhere. Model-selected tool use is only claimed for
-   real-provider runs.
-3. **Approval is a real boundary.** Because write tools stop for
+2. **Echo tool execution needs the tool-command convention.** From a
+   natural-language prompt, `forced_tools` does not execute tools under the
+   echo/mock brain (turn completes, zero tool calls). Tools execute when
+   the user input is `tool <name> <json-args>` — found in
+   `modules/brain/adapters/llm/local.py`
+   (`_mock_tool_command_from_user_input`), not in the public docs. The echo
+   gather phase therefore issues explicit tool-command turns; real
+   providers use natural-language turns. Model-selected tool use is only
+   claimed for real-provider runs.
+3. **Structured-output failure is an exception, not an error result.**
+   `output_type` validation failure raises `AgentOutputValidationError`
+   (not facade-exported). The gather/draft split exists partly because of
+   this: gathered evidence and trace survive a draft failure, which is
+   caught, traced, and reported with exit code 3.
+4. **Mock-brain intermittency.** In the live echo runs, one turn replied
+   "State machine error: RUNTIME_ERROR: LLM did not return structured
+   output" after its tool had executed, and one tool-command turn echoed
+   the command without executing. The trace (call/result pairs) is the
+   ground truth for what actually ran — reply text alone would mislead.
+5. **Approval is a real boundary.** Because write tools stop for
    `approval_callback`, the brief bytes can be validated deterministically
    before the human is asked, and a deny leaves the output directory clean.
+   Observed live: the same `approval_id` recurred across both runs for the
+   same tool+args, suggesting deterministic id derivation.

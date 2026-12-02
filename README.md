@@ -81,16 +81,21 @@ sources and notes.
 1. `prepare_runtime_home` writes an isolated OpenMinion config under
    `--home` (`config init` for echo/openrouter/ollama, `setup` for zai and
    cortensor-portal) and builds one shared `APIRuntime`.
-2. Researcher `Agent` (`output_type=Brief`, `forced_tools` for the first
-   reads) calls `list_sources`, `search_memory`, `fetch_source`, and
-   `read_source_chunk`, and returns a validated `Brief`.
-3. Verifier `Agent` on the same `session_id` + `thread_id` re-checks each
+2. Gather `Agent` calls `list_sources`, `search_memory`, `fetch_source`,
+   and `read_source_chunk` to build the evidence store. (Echo provider:
+   explicit tool-command turns — the mock brain does not execute
+   `forced_tools` from natural prompts; see `BUILDING_BLOCKS.md`.)
+3. Draft `Agent` (`output_type=Brief`) returns the structured brief from
+   the gathered evidence. A structured-output failure raises
+   `AgentOutputValidationError`, which is caught, traced, and reported
+   with exit code 3 — gathered evidence survives.
+4. Verifier `Agent` on the same `session_id` + `thread_id` re-checks each
    claim against the stored source text.
-4. Deterministic `require_valid` re-checks citations in Python.
-5. Publisher `Agent` calls `write_brief` once; the default action policy
+5. Deterministic `require_valid` re-checks citations in Python.
+6. Publisher `Agent` calls `write_brief` once; the default action policy
    routes it through `approval_callback`. Deny writes nothing.
-6. `ProviderError` and `TurnTimeoutError` are caught, recorded in the
-   trace, and reported in `run-report.json`.
+7. `ProviderError`, `TurnTimeoutError`, and `AgentOutputValidationError`
+   are caught, recorded in the trace, and reported in `run-report.json`.
 
 Tools: `fetch_source`, `read_source_chunk`, `search_memory`, and
 `list_sources` declare `@tool(min_scope="READ_ONLY", idempotent=True)`.
@@ -110,9 +115,18 @@ Tools: `fetch_source`, `read_source_chunk`, `search_memory`, and
 
 ## Demo
 
-`demo.mp4` (in the submission materials) walks through the self-test, a
-live fetch, citation rejection, and the trace viewer. A model-backed run
-uses the same commands with `--provider zai`.
+`demo-final.mp4` walks through the live SDK run (runtime boot, tool
+dispatch, approval path, session resume, trace viewer) and the
+model-backed brief. Recorded evidence:
+
+- `examples/sdk-run/` — OpenMinion 0.1.24 executed live (echo provider,
+  two runs): traces, run reports, console logs, evidence store. The
+  draft turn fails structured-output validation under echo and is
+  reported honestly (exit 3); see its README.
+- `examples/model-run/` — the same tool implementations driven by a real
+  model (gemini-3.5-flash-lite): real fetch → 8-claim cited brief →
+  verifier → trace.
+- `demo.mp4` — earlier self-test walkthrough (offline plumbing).
 
 ## License
 
