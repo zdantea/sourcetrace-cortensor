@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>SourceTrace run trace</title>
+<style>body{font-family:system-ui,sans-serif;margin:2rem;color:#111}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:.4rem .6rem;text-align:left;vertical-align:top}
+th{background:#f0f0f0}code{font-size:.85em}</style></head>
+<body><h1>SourceTrace run trace</h1>
+<p>Each row is one recorded event: a tool <b>call</b>, its <b>result</b>, an
+agent <b>decision</b>, an <b>approval</b>, or an <b>error</b>. Hashes let a
+reviewer match a row to the exact bytes the agent saw.</p>
+<table><thead><tr><th>Time</th><th>Kind</th><th>Name</th><th>Detail</th>
+<th>Duration</th><th>Content SHA-256 (16)</th></tr></thead>
+<tbody><tr><td>13:11:37</td><td>call</td><td><code>save_note</code></td><td>hackathon-5 core facts cites=[&#x27;S1&#x27;]</td><td></td><td><code></code></td></tr><tr><td>13:11:37</td><td>result</td><td><code>save_note</code></td><td>saved note &#x27;hackathon-5 core facts&#x27;</td><td>1 ms</td><td><code>02fea10d59db9609</code></td></tr><tr><td>13:11:37</td><td>call</td><td><code>search_memory</code></td><td>prize split</td><td></td><td><code></code></td></tr><tr><td>13:11:37</td><td>result</td><td><code>search_memory</code></td><td>[S1] score=12 Hackathon #5 - Cortensor Docs &lt;https://docs-v2.cortensor.network/ecosystem/hackathon-5/&gt;
+[note:hackathon-5</td><td>0 ms</td><td><code>1d24bded8609be39</code></td></tr></tbody></table></body></html>

@@ -22,6 +22,22 @@ model-backed run; nothing below claims a live SDK run that did not happen.
 Not exercised: MCP, skills, schedules, `run_stream`, handoffs/`subagent`,
 MemoryBundle portability, Gemma4 (needs team coordination).
 
+## Bugs reported
+
+1. **Blank `session_id` silently becomes a random session** —
+   `Agent(session_id="  ")` generates a random id instead of failing, so a
+   builder who reads the id from config/env silently loses session
+   continuity. Filed as
+   [openminion#930](https://github.com/openminion/openminion/issues/930)
+   with a proposed fix; fix PR follows maintainer acknowledgement.
+2. **`@tool` silently drops `*args`/`**kwargs`** — variadic parameters are
+   filtered out of the generated args model, so the tool is offered to the
+   model as zero-argument with no error at decoration or call time. Filed as
+   [openminion#931](https://github.com/openminion/openminion/issues/931)
+   with a proposed fix; fix PR follows maintainer acknowledgement.
+
+Full write-ups live in `sdk-feedback/`.
+
 ## Findings that shaped the design
 
 1. **Tool-message clip (1200 chars).** Long tool results are clipped before

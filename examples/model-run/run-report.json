@@ -1,0 +1,12 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "provider": "gemini-direct (pre-SDK evidence run)",
+  "question": "What does Cortensor Hackathon #5 ask builders to build, how is the prize pool split, and what must a submission include?",
+  "urls": [
+    "https://docs-v2.cortensor.network/ecosystem/hackathon-5/",
+    "https://dorahacks.io/hackathon/2418/detail"
+  ],
+  "validation_problems": [],
+  "verifier": "OK 0\nOK 1\nOK 2\nOK 3\nOK 4\nOK 5\nOK 6\nOK 7\n",
+  "claims": 8
+}
