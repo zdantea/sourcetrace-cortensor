@@ -50,8 +50,9 @@ draft/verifier evidence (same tool implementations, real model) is in
   under the echo/mock brain; tools execute via the tool-command
   convention `tool <name> <json-args>` (openminion#934). The echo gather
   phase uses explicit tool-command turns.
-- `AgentOutputValidationError` is not exported by the public facade
-  (openminion#933).
+- `AgentOutputValidationError` must be caught explicitly on structured
+  turns (it is facade-exported on 0.1.24; our original export-gap claim
+  on openminion#933 was corrected 2026-12-04).
 - One gather turn replied "State machine error: RUNTIME_ERROR: LLM did
   not return structured output" after its tool executed; one
   tool-command turn (`read_source_chunk` offset 900) echoed the command

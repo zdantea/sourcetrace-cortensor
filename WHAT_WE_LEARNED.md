@@ -66,26 +66,28 @@ the quickstart's `config init` pattern for a preset provider hits a dead
 end with no pointer to `setup`. One catalog command already exists
 (`setup --list-providers`); `config init` could name it in its error.
 
-### 5. Structured-output failure raises an exception the facade does not export
+### 5. Structured-output failure raises `AgentOutputValidationError` — catch it explicitly (corrected)
 
 Found by running the SDK live (2 Dec 2026): when a reply fails
-`output_type` validation, `Agent.run` raises `AgentOutputValidationError`
-from `openminion.api.agent`. The public facade exports `Agent`, `tool`,
-`ProviderError`, and `TurnTimeoutError` — not this one. Our first live run
-caught the documented errors only and crashed unhandled, losing the run
-report (the trace file was never rendered). The fix on our side was to
-import the exception defensively from `openminion.api.agent`, split the
-researcher into gather → draft so evidence survives a draft failure, and
-map the failure to a traced error + exit code 3.
+`output_type` validation, `Agent.run` raises `AgentOutputValidationError`.
+Our first live run caught only `ProviderError`/`TurnTimeoutError` and
+crashed unhandled, losing the run report. The fix on our side was to
+catch the exception explicitly, split the researcher into gather → draft
+so evidence survives a draft failure, and map the failure to a traced
+error + exit code 3.
 
-Expected: every exception `Agent.run` can raise on the happy path is
-importable from the facade and named in the compatibility doc. Actual: a
-builder following the docs crashes on the most common failure mode of
-structured output (a model replying with non-JSON).
+Correction (2026-12-04, after maintainer triage on openminion#933): we
+originally claimed the facade does not export this exception. That was
+wrong — `from openminion import AgentOutputValidationError` succeeds on
+installed 0.1.24 (lazy export in `openminion/__init__.py`, listed in
+`API_COMPATIBILITY.md`, used by the SDK's own examples). We withdrew the
+export-gap claim on the issue. The honest residual lesson is
+discoverability: lazy exports do not show up in `dir(openminion)`, and
+nothing at the failure point tells a new builder that same-turn tool
+side effects may already have happened — hence the gather/draft split.
 
 Repro: `examples/sdk-run/console-run1.log` (first run) vs the fixed run
-(exit 3, `run-report.json` + trace written). Filed with a proposed fix
-(export the exception + document it).
+(exit 3, `run-report.json` + trace written).
 
 ### 6. Echo/mock brain: `forced_tools` is a silent no-op from natural prompts
 
@@ -112,8 +114,9 @@ no-op, then an undocumented syntax is required.
 
 1. Fail loudly on unrepresentable tool signatures (variadics) and blank
    session ids — silent loss is the worst failure mode for an SDK.
-2. Export `AgentOutputValidationError` from the public facade and document
-   every exception `Agent.run` can raise.
+2. Name every exception `Agent.run` can raise at the structured-output
+   docs point (including that same-turn tool side effects may already
+   have happened); `AgentOutputValidationError` is already exported.
 3. Document and expose the tool-message clip at the `@tool` boundary.
 4. Document the offline tool-command convention (or make `forced_tools`
    execute under the mock brain), so builders can test tool dispatch

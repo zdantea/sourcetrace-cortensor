@@ -1,4 +1,13 @@
-# Bug: structured-output failure raises `AgentOutputValidationError`, which the public facade does not export
+# Structured-output failure raises `AgentOutputValidationError` (CORRECTED 2026-12-04)
+
+> **Correction:** the original title/claim below ("public facade does not
+> export") is wrong. On installed 0.1.24, `from openminion import
+> AgentOutputValidationError` succeeds (lazy export, listed in
+> `API_COMPATIBILITY.md`). Maintainer triage on openminion#933 prompted
+> the recheck; the export-gap claim was withdrawn on the issue. The
+> live-run failure itself (unhandled raise when catching only
+> `ProviderError`/`TurnTimeoutError`) was real. Original text kept
+> below for the record.
 
 - **Component:** OpenMinion Python SDK, `src/openminion/api/agent.py`
 - **Version:** 0.1.24 (installed from PyPI; reproduced live 2026-12-02)

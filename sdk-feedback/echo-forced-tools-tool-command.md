@@ -17,9 +17,18 @@ live run produced no tool calls.
 
 ## Reproduction
 
+Supported path (corrected 2026-12-04 after maintainer triage on
+openminion#934; `Agent(provider="echo")` is not a valid constructor
+form and raises `TypeError`): create the runtime home with
+`python -m openminion config init --provider echo`, build
+`APIRuntime.from_config_path(...)`, then
+`Agent(runtime=runtime, tools=[...], forced_tools=[...])`.
+Verified 2026-12-04: natural prompt → `tool_calls_count: 0`, zero
+executions; tool-command turn → `tool_calls_count: 1`, tool executed.
+`forced_tools` is forwarded to the brain service; the echo brain emits
+no tool decision from natural text.
+
 ```python
-agent = Agent(instructions="Gather evidence.", tools=[fetch_source],
-              forced_tools=["fetch_source"], provider="echo")
 agent.run("Fetch https://example.com and summarize.")
 # Turn completes; fetch_source never runs. No warning.
 
@@ -47,12 +56,10 @@ Actual: silent no-op; undocumented syntax required.
 ## Proposed fix
 
 1. Document the tool-command convention (`tool <name> <json-args>`) in
-   the offline-testing docs, including the `{"value": …}` wrapping.
-2. Preferably, make the mock brain honor `forced_tools` by emitting a
-   tool call for the first forced tool (args from the tool-command
-   payload when present), so `forced_tools` means the same thing offline
-   as with a real provider.
-3. When a tool executes but follow-up generation fails, surface the tool
-   result in the reply envelope instead of a bare state-machine error.
+   the offline-testing docs, including the `{"value": …}` wrapping, and
+   state that under echo `forced_tools` exposes permitted tools without
+   causing execution from natural prompts.
+2. (Withdrawn 2026-12-04: first-tool/argument-guessing fallback and
+   follow-up-as-completion rewrite — maintainer declined both.)
 
 Fix PR follows maintainer acknowledgement (hackathon bonus rules).

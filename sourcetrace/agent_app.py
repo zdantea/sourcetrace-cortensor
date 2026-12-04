@@ -241,10 +241,11 @@ def run_agent_research(
     from openminion.api import APIRuntime
 
     try:
-        # Not exported by the public facade in 0.1.24; import defensively.
+        # Facade-exported on 0.1.24 (lazy export); catch it explicitly so
+        # structured-output failures degrade to a traced exit-3 report.
+        from openminion import AgentOutputValidationError
+    except ImportError:  # pragma: no cover - older SDK without the export
         from openminion.api.agent import AgentOutputValidationError
-    except ImportError:  # pragma: no cover - future SDK may export it
-        AgentOutputValidationError = ()  # type: ignore[assignment]
 
     model = model or FREE_MODELS.get(provider)
     config_path = prepare_runtime_home(home, provider, model, base_url=base_url)

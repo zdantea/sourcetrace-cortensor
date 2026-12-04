@@ -40,14 +40,20 @@ MemoryBundle portability, Gemma4 (needs team coordination).
    model as zero-argument with no error at decoration or call time. Filed as
    [openminion#931](https://github.com/openminion/openminion/issues/931)
    with a proposed fix; fix PR follows maintainer acknowledgement.
-3. **Structured-output failure raises a non-facade exception** — when a
-   reply fails `output_type` validation, `Agent.run` raises
-   `AgentOutputValidationError`, which is not exported by the public
-   facade (`Agent`, `tool`, `ProviderError`, `TurnTimeoutError`). A builder
-   catching only the documented errors crashes unhandled (we did, on the
-   first live run). Filed as
-   [openminion#933](https://github.com/openminion/openminion/issues/933)
-   with repro from our run; fix PR follows maintainer acknowledgement.
+3. **Structured-output failure raises `AgentOutputValidationError`**
+   (corrected 2026-12-04) — when a reply fails `output_type` validation,
+   `Agent.run` raises `AgentOutputValidationError`. Our first live run
+   caught only `ProviderError`/`TurnTimeoutError` and crashed unhandled.
+   We originally filed this as a missing facade export
+   ([openminion#933](https://github.com/openminion/openminion/issues/933)),
+   but maintainer triage plus our installed-artifact recheck show the
+   exception **is** exported (`from openminion import
+   AgentOutputValidationError` succeeds on 0.1.24; it is in
+   `_LAZY_EXPORTS` and listed in `API_COMPATIBILITY.md`). We corrected
+   the record on the issue and withdrew the export-gap claim; the
+   residual feedback is discoverability at the failure point (lazy
+   exports do not appear in `dir(openminion)`, and the docs do not state
+   that same-turn tool side effects may already have happened).
 4. **Echo/mock brain: `forced_tools` silently does nothing from natural
    prompts** — a turn with `forced_tools=["list_sources","fetch_source"]`
    completes without executing any tool; tools execute only via the
@@ -76,9 +82,10 @@ Full write-ups live in `sdk-feedback/`.
    claimed for real-provider runs.
 3. **Structured-output failure is an exception, not an error result.**
    `output_type` validation failure raises `AgentOutputValidationError`
-   (not facade-exported). The gather/draft split exists partly because of
-   this: gathered evidence and trace survive a draft failure, which is
-   caught, traced, and reported with exit code 3.
+   (facade-exported; import it and catch it explicitly). The gather/draft
+   split exists partly because of this: gathered evidence and trace
+   survive a draft failure, which is caught, traced, and reported with
+   exit code 3.
 4. **Mock-brain intermittency.** In the live echo runs, one turn replied
    "State machine error: RUNTIME_ERROR: LLM did not return structured
    output" after its tool had executed, and one tool-command turn echoed
